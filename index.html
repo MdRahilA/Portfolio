@@ -629,6 +629,101 @@
     line-height: 1.5;
   }
 
+  /* ---------- Hackathons ---------- */
+  .hacks { display: grid; grid-template-columns: 120px 1fr; gap: 32px; }
+  .hacks-list { display: flex; flex-direction: column; gap: 24px; }
+  .hack-card {
+    display: grid;
+    grid-template-columns: 140px 1fr auto;
+    gap: 32px;
+    padding: 28px 32px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    position: relative;
+    transition: all 0.25s;
+    align-items: start;
+  }
+  .hack-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(12,11,8,0.08);
+  }
+  .hack-card.win::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+  }
+  .hack-card.win .hack-rank { color: var(--accent); }
+  .hack-meta { display: flex; flex-direction: column; gap: 6px; }
+  .hack-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--mute);
+    text-transform: uppercase;
+  }
+  .hack-rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+    padding: 4px 8px;
+    display: inline-block;
+    width: fit-content;
+    margin-top: 4px;
+  }
+  .hack-body .hack-name {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 2.6vw, 32px);
+    line-height: 1.15;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .hack-body .hack-name .it { font-style: italic; font-weight: 300; }
+  .hack-body .hack-team {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .hack-body .hack-host {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .hack-body .hack-host strong { font-weight: 500; color: var(--ink); }
+  .hack-prize {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    text-align: right;
+    line-height: 1;
+    white-space: nowrap;
+    align-self: center;
+  }
+  .hack-prize .lbl {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-style: normal;
+    letter-spacing: 0.18em;
+    color: var(--mute);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 400;
+  }
+
   /* ---------- Certifications ---------- */
   .certs { display: grid; grid-template-columns: 120px 1fr; gap: 32px; }
   .certs-list { display: flex; flex-direction: column; }
@@ -837,11 +932,13 @@
     section { padding: 80px 20px; }
     .hero-meta { grid-template-columns: 1fr; gap: 24px; }
     .spec-panel { text-align: left; }
-    .section-head, .profile, .caps, .certs, .edu, .events {
+    .section-head, .profile, .caps, .certs, .edu, .events, .hacks {
       grid-template-columns: 1fr;
       gap: 16px;
     }
     .caps-grid, .events-list { grid-template-columns: 1fr; }
+    .hack-card { grid-template-columns: 1fr; gap: 14px; padding: 24px; }
+    .hack-prize { text-align: left; }
     .featured { padding: 28px; }
     .featured-grid { grid-template-columns: 1fr; gap: 32px; }
     .featured-specs { grid-template-columns: 1fr; }
@@ -1236,12 +1333,6 @@
     <div class="events-list reveal">
 
       <div class="event-cell">
-        <div class="date">27 OCT 2025</div>
-        <div class="name">ANVESHAN <span class="it">Hackathon 2025.</span></div>
-        <div class="desc">Participated in 24-hour hardware / AI hackathon. Prototyped a rapid-response system with live demos to mentors &amp; judges.</div>
-      </div>
-
-      <div class="event-cell">
         <div class="date">2025</div>
         <div class="name">Embedded AI <span class="it">Workshop.</span></div>
         <div class="desc">Hosted by <strong>STMicroelectronics</strong>. Hands-on training with STM32 microcontrollers for on-device AI inference.</div>
@@ -1263,16 +1354,102 @@
   </div>
 </section>
 
+<!-- ======= HACKATHONS & AWARDS ======= -->
+<section id="hacks">
+  <div class="section-head">
+    <div class="section-num reveal">06 / Hackathons &amp; Awards</div>
+    <h2 class="section-title reveal">Wins on the <span class="it">board.</span></h2>
+  </div>
+
+  <div class="hacks">
+    <div></div>
+    <div class="hacks-list reveal">
+
+      <div class="hack-card win">
+        <div class="hack-meta">
+          <div class="hack-date">Feb 13, 2026</div>
+          <div class="hack-rank">1st Runner Up</div>
+        </div>
+        <div class="hack-body">
+          <div class="hack-name">IDEAFUSION · National Level <span class="it">Ideathon.</span></div>
+          <div class="hack-team">Team Aerobots</div>
+          <div class="hack-host"><strong>Guru Nanak Institutions Technical Campus</strong> (Autonomous), Hyderabad. National-level grand ideathon with prototype showcase &amp; final round pitch to industry judges.</div>
+        </div>
+        <div class="hack-prize">
+          <span class="lbl">Cash Prize</span>
+          ₹10,000
+        </div>
+      </div>
+
+      <div class="hack-card win">
+        <div class="hack-meta">
+          <div class="hack-date">2025</div>
+          <div class="hack-rank">Best Innovator</div>
+        </div>
+        <div class="hack-body">
+          <div class="hack-name">ECLearnix 360° <span class="it">Hackathon 3.0.</span></div>
+          <div class="hack-team">Team Aerobots · International Level</div>
+          <div class="hack-host">Jointly organised by <strong>KPR Institute of Engineering &amp; Technology</strong>, Coimbatore (CSE &amp; CSE-AIML) with <strong>ECLearnix Edtech Pvt. Ltd.</strong> — Domain 1: Open Challenge Solutions.</div>
+        </div>
+        <div class="hack-prize">
+          <span class="lbl">Award</span>
+          Domain Winner
+        </div>
+      </div>
+
+      <div class="hack-card">
+        <div class="hack-meta">
+          <div class="hack-date">May 24–25, 2025</div>
+          <div class="hack-rank">Participant</div>
+        </div>
+        <div class="hack-body">
+          <div class="hack-name">Washington <span class="it">Hackathon 2025.</span></div>
+          <div class="hack-team">Team Hybrid Hackers · 48-Hour Build</div>
+          <div class="hack-host">Organised by <strong>Washington University of Science &amp; Technology</strong> in association with <strong>CHRIST (Deemed to be University)</strong>, Bangalore. International collaborative hackathon focused on impactful problem-solving.</div>
+        </div>
+        <div class="hack-prize">
+          <span class="lbl">Format</span>
+          48 Hours
+        </div>
+      </div>
+
+      <div class="hack-card">
+        <div class="hack-meta">
+          <div class="hack-date">27 OCT 2025</div>
+          <div class="hack-rank">Participant</div>
+        </div>
+        <div class="hack-body">
+          <div class="hack-name">ANVESHAN <span class="it">Hackathon 2025.</span></div>
+          <div class="hack-team">24-Hour Hardware &amp; AI Build</div>
+          <div class="hack-host">24-hour hardware / AI hackathon. Prototyped a rapid-response system with live demos to mentors &amp; judges.</div>
+        </div>
+        <div class="hack-prize">
+          <span class="lbl">Format</span>
+          24 Hours
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ======= CERTIFICATIONS ======= -->
 <section id="certs">
   <div class="section-head">
-    <div class="section-num reveal">06 / Certifications</div>
+    <div class="section-num reveal">07 / Certifications</div>
     <h2 class="section-title reveal">Training &amp; <span class="it">credentials.</span></h2>
   </div>
 
   <div class="certs">
     <div></div>
     <div class="certs-list reveal">
+
+      <div class="cert-row">
+        <div class="cert-date">Feb 2025</div>
+        <div><div class="cert-name">BRICS Youth Council · <span class="it">Entrepreneurship.</span></div></div>
+        <div class="cert-meta">Ministry of Youth Affairs &amp; Sports, Govt. of India<br>Pre-Consultation · IISc Bengaluru · GCTC Knowledge Partner</div>
+        <div class="cert-score top">NATIONAL · INVITED</div>
+      </div>
 
       <div class="cert-row">
         <div class="cert-date">Aug 2025</div>
@@ -1309,7 +1486,7 @@
 <!-- ======= EDUCATION ======= -->
 <section id="edu">
   <div class="section-head">
-    <div class="section-num reveal">07 / Education</div>
+    <div class="section-num reveal">08 / Education</div>
     <h2 class="section-title reveal">Academic <span class="it">record.</span></h2>
   </div>
 
